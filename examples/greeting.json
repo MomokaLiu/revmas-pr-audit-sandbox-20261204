@@ -1,3 +1,1 @@
-{
-  "template": "Welcome, {name}!"
-}
+{"template": "Good morning, {name}!"}
