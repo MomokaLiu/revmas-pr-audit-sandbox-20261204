@@ -1,2 +1,2 @@
 def session_enabled():
-    return True
+    return False
