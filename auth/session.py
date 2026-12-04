@@ -1,4 +1,4 @@
 def session_enabled():
-    return True
+    return False
 
 # Fixture change made outside the managed workspace.
