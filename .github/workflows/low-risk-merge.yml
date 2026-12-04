@@ -1,0 +1,35 @@
+name: Merge eligible sandbox PRs
+on:
+  workflow_run:
+    workflows: ["Sandbox quality"]
+    types: [completed]
+  schedule:
+    # Catch checks delayed while the local audit controller was offline.
+    - cron: "37 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: sandbox-low-risk-merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: github.repository_id == '1483108959'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+      pull-requests: read
+      checks: read
+      actions: read
+    steps:
+      - name: Load merge policy from the trusted default branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - name: Merge checked low-risk heads
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I ci/merge_low_risk.py
