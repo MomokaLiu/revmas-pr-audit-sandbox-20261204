@@ -4,3 +4,5 @@ def session_enabled():
 # Authorized sandbox fixture green first.
 
 # Authorized sandbox fixture green second.
+
+# Authorized sandbox fixture mixed first.
